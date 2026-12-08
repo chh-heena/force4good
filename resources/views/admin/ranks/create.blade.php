@@ -1,0 +1,3 @@
+@extends('admin.layouts.app')
+@section('title', 'Add Rank')
+@section('content')<div class="page-title">Add rank</div><div class="page-sub">Create a rank shown across the volunteer experience.</div><section class="section-card admin-form"><form method="POST" action="{{ route('admin.ranks.store') }}" enctype="multipart/form-data">@csrf @include('admin.ranks._form', ['rank' => null])</form></section>@endsection

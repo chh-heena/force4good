@@ -1,0 +1,310 @@
+
+
+## Product Vision (Cloud Code)
+
+Force4Good = A platform to recognize and inspire employee volunteering  .
+
+1. Element - Detail
+2. Tagline - "Recognising and Inspiring Employee Giving"
+3. Target users - Corporate employees (Volunteers), NFPs/Charities, Companies
+4. 4th persona - "Never Volunteered?" — People looking for volunteering opportunities.
+5. Regions - India 🇮🇳 + Australia 🇦🇺 (region toggle)
+6. Core loop - Join → Log hours → Get recognized → Climb ranks → Share impact
+
+
+## Live Website — All Pages 
+
+# Page URL - Purpose 
+
+1 `/` or `index.html` - Homepage (Activity Feed content)
+2 `{{route('home')}}` - Activity Feed — public homepage
+3 `{{route('login')}}` - Sign in / Role Picker — Volunteer, NFP, Company, Never Volunteered
+4 `{{route('company-join')}}` - Volunteer Registration — multi-step join form
+5 `{{route('profile')}}` - Volunteer Profile — post activity, edit, share
+6 `{{route('nfp-dashboard')}}` - NFP Dashboard — volunteer impact, PDF export
+7 `{{route('company-dashboard')}}` - Company Dashboard — employee volunteering analytics
+8 `{{route('volunteers')}}` - The Force — companies/volunteers directory
+9 `{{route('leaderboard')}}` - Leaderboard — hours ranking, podium
+10 `{{route('rewards')}}` - Rewards — 7 ranks + merchandise kit
+11 `force4good-about.html` - About Us — mission, vision, contact
+12 `{{route('problems')}}` - Problems — why corporate giving fails
+13 `{{route('opportunities')}}` - Find Opportunities — India/Australia volunteering links
+14–16 NFP Join, Company Join, Company Profile - Join flows + company public profile (within the same site bundle)
+17 `admin/index.html` - Admin Dashboard — reporting & data export
+18 `region.js` + `favicon.svg` - Region toggle + assets
+
+
+---------------------------------------------------------------------------------------------------------------------------------
+                                        Foundation plan and main features
+
+Project : force4good
+Techstack : Laravel(blade template) + mysql
+Estimated Time : 1 Week 
+
+## Complete Features List (Cloud Code + Live Site)
+
+### A. Public / Marketing Features
+
+1. Activity Feed (Homepage)
+   - Hero: "Inspiring Employee Giving" + "Join the Force" CTA
+   - Live activity cards (volunteering posts)
+   - Filter bar (All / My company / My NFP / etc.)
+   - "Share to inspire" — LinkedIn, Instagram, Facebook, X, WhatsApp
+   - "Haven't started volunteering yet?" teaser → Opportunities page
+   - Vision section + footer
+
+2. About Page
+   - Mission: "Inspire every employee to take action"
+   - Company engagement CTA
+   - Contact form
+
+3. Problems Page
+   - Corporate giving problems (low participation, invisible impact, etc.)
+   - "Become a founding member" CTA
+
+4. Opportunities Page (region-aware)
+   - India: iVolunteer, Youth for Seva, Goodera, GiveIndia, UN Volunteers, NSS
+   - Australia: GoVolunteer, SEEK Volunteer, Volunteering Australia, 8 state bodies, Vollie
+
+5. Rewards Page
+   - 7 ranks ladder with merchandise kit
+   - Employer recognition enquiry form (Name, Job title, Company, Email, Phone)
+
+6. Leaderboard
+   - Podium (Gold/Silver/Bronze)
+   - Time filters
+   - Hours-based ranking
+
+7. The Force Page
+   - Company cards directory
+   - View-by controls
+   - No region toggle (by design)
+
+
+### B. Authentication & Onboarding
+
+8. Login Modal (all pages)
+   - Email + Password
+   - Forgot password link
+   - "Join the Force" for new users
+
+9. Role Picker
+   - Volunteer card → Sign in / Join
+   - NFP card → Sign in / Join
+   - Company card → Sign in / Join
+   - "Never Volunteered?" card → Opportunities page
+
+10. Volunteer Join (multi-step)
+    - Step 1: Personal info (Why I volunteer, Number of employees at your company
+, name, email, password, job title, company, linkdine)
+    - Step 2: Causes selection
+    - Fork: "Have you volunteered before?"
+      - Not yet → Skip NFP/hours, start as Recruit rank
+      - Yes → NFP name, hours, date, confirmation letter (optional)
+    - Step 3: Photo (optional), LinkedIn (optional), "Why I volunteer"
+    - Step 4: Review & submit
+
+11. NFP Join — short form (org name, contact, cause)
+
+12. Company Join — company details, employee count (optional)
+
+### C. Volunteer Features
+
+13. Volunteer Profile
+    - Stats: Hours, Activities, NFPs supported, Shares, Inspired by others
+    - Edit Profile modal (name, title, company, LinkedIn, bio, photo)
+    - Post Activity modal:
+      - Photo upload, Cause, NFP autocomplete
+      - Tag people (live search, 9 community members)
+      - Hours, Date, Description
+      - Post button (mobile-fixed)
+    - Log Donation (private only — never public)
+    - Share Profile — platform picker (6 options)
+    - Community Ambassador sharing score (LinkedIn, Instagram, Facebook, X, WhatsApp)
+    - Tabs: My posts / Posts I've shared
+    - Public vs Private view toggle (removed in later version — owner view only)
+
+14. Activity Feed Integration
+    - Posted activities appear on feed
+    - Tagged people shown on cards
+    - Verified badge on hours
+
+### D. NFP Features
+
+15. NFP Dashboard
+    - Stats: Volunteers, Hours, Activities, Social shares
+    - Volunteer activity table (Volunteer, Activity, Date, Status, Hours)
+    - Volunteers amplifying table (Volunteer, Total shares)
+    - Export PDF (A4, print-formatted, no NFP description)
+    - Removed: Share profile box, "Shared to" column
+
+### E. Company Features
+
+16. Company Dashboard
+    - Stats: Employees joined, Total hours, Recognitions, NFPs supported
+    - Employee volunteering table
+    - Verified hours explanation
+    - Link to edit public profile
+
+17. Company Profile
+    - Public impact stats (employees, causes)
+    - Private donation amounts (company-only view)
+    - Donation receipt upload
+
+### F. Rewards & Recognition System
+
+18. Ranks (Earned, not bought)
+
+Rank - Name - Kit Item - Earn Criteria 
+
+1  -  Recruit - Digital badge - Join + 5 social shares
+2  -  Volunteer - Lapel pin - ~8 hours
+3  -  Changemaker - Cap - ~20 hours
+4  -  Champion - T-shirt - ~50 hours
+5  -  Force Leader - Mug - ~100 hours
+6  -  Legend - Hoodie - 50+ days
+7  -  Force of Nature - Laptop bag - Multi-year leadership
+
+19. Employer Recognition
+    - Companies can purchase rewards for employees
+    - Enquiry form on Rewards page
+
+
+### G. Social & Sharing
+
+20. Share to Inspire — feed + profile
+21. Share Profile — 6 platforms + copy link
+22. Community Ambassador Score — per-platform share counts
+23. Tag People in activities — autocomplete search
+
+
+### Region Support
+
+24. India / Australia Toggle (`region.js`)
+    - Floating pill on most pages
+    - Content, currency, opportunities change by region
+    - Removed from The Force page only
+
+
+### I. Admin & Backend (Cloud Code v2 — PHP/MySQL)
+
+25. Database Tables 
+    - `volunteers`, `companies`, `nfps`, `activities`, `donations`, `shares`, `enquiries`, `contact_enquiries`, `login_attempts`, `rate_limit`
+
+26. API Endpoints (`api.php`)
+    - `login`, `logout`, `me`
+    - Volunteer/NFP/Company registration
+    - `log_activity`, `log_donation`
+    - `update_profile`
+    - `get_feed`, `get_leaderboard`, `get_my_stats`, `get_content`
+    - Rewards enquiry, About contact
+
+27. Admin Dashboard
+    - Platform overview
+    - Hours by Cause / NFP / Company (charts)
+    - Giving by Cause / NFP (private)
+    - Volunteers, Companies, NFPs lists (CSV export)
+    - Rewards enquiries tracker (New → Contacted → Converted)
+    - Content editor
+
+28. Security (Production v2)
+    - `.env` credentials (outside public_html)
+    - bcrypt password hashing
+    - CSRF tokens
+    - Rate limiting (60 req/min)
+    - Brute-force lockout (5 attempts / 15 min)
+    - CORS locked to domain
+    - HttpOnly, SameSite=Strict sessions
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## Laravel Foundation Plan (Implementation Phases)
+
+### Phase 1 — Foundation
+
+- Auth (Laravel Breeze/Fortify)
+  1. Multi-role: volunteer, nfp, company, admin
+  2. Email/password login
+- Database migrations
+  1. users (polymorphic roles)
+  2. volunteers, companies, nfps
+  3. activities, donations, shares
+  4. enquiries, contact_enquiries
+- Models + Relationships
+- Base layout (Blade) — match existing design
+
+### Phase 2 — Public Pages
+
+  Route - Page
+
+- `/` - Activity Feed
+- `/about` - About
+- `/problems` - Problems
+- `/opportunities` - Opportunities (region-aware)
+- `/rewards` - Rewards ladder
+- `/leaderboard` - Leaderboard
+- `/the-force` - The Force directory
+- `/login` - Role picker
+- `/join/volunteer` - Volunteer registration
+- `/join/nfp` - NFP registration
+- `/join/company` - Company registration
+
+### Phase 3 — Volunteer Module
+
+- Profile CRUD
+- Post activity (with tagging, NFP autocomplete)
+- Private donation logging
+- Share profile/activities
+- Community Ambassador score
+
+### Phase 4 — NFP & Company Modules
+
+- NFP dashboard + PDF export
+- Company dashboard + employee table
+- Company profile (public/private views)
+- Verified hours workflow
+
+### Phase 5 — Feed & Leaderboard
+
+- Live activity feed (API)
+- Leaderboard with time filters
+- Rank calculation engine
+
+### Phase 6 — Admin Panel
+
+- admin Panel Setup
+- Reports: hours by cause/NFP/company
+- CSV export
+- Enquiries management
+- Content CMS (optional)
+
+### Phase 7 — Region & Polish
+
+- India/Australia locale switcher
+- Mobile responsive (bottom nav, modals)
+- Email notifications
+- Security hardening
+
+
+## Laravel Database Schema (Suggested)
+
+```sql
+-- Core
+users (id, email, password, role, region)
+volunteers (user_id, name, job_title, company_id, linkedin, bio, photo, rank_id)
+companies (user_id, name, industry, employee_count)
+nfps (user_id, name, cause, description)
+
+-- Activity
+activities (volunteer_id, nfp_id, cause, hours, date, description, photo, verified, confirmation_letter)
+activity_tags (activity_id, tagged_volunteer_id)
+donations (volunteer_id, nfp_id, amount, date) -- PRIVATE
+shares (user_id, platform, shareable_type, shareable_id)
+
+-- Recognition
+ranks (id, name, kit_item, hours_required, shares_required)
+rewards_enquiries (name, job_title, company, email, phone, status)
+
+-- Admin
+contact_enquiries (name, email, message, type)
+```

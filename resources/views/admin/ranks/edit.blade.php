@@ -1,0 +1,3 @@
+@extends('admin.layouts.app')
+@section('title', 'Edit Rank')
+@section('content')<div class="page-title">Edit rank</div><div class="page-sub">Update the rank content and recognition label.</div><section class="section-card admin-form"><form method="POST" action="{{ route('admin.ranks.update', $rank) }}" enctype="multipart/form-data">@csrf @method('PUT') @include('admin.ranks._form')</form></section>@endsection

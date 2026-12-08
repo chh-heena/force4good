@@ -1,0 +1,20 @@
+.privacy-policy-content strong {
+  white-space: nowrap;
+}
+
+.privacy-policy-content .key-list {
+  padding-left: 22px;
+}
+
+.privacy-policy-content .key-list li {
+  display: block;
+  position: relative;
+  padding-left: 16px;
+}
+
+.privacy-policy-content .key-list li::before {
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  margin-top: 0;
+}

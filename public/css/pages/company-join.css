@@ -1,0 +1,52 @@
+.form-select {
+appearance:none;
+-webkit-appearance:none;
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='none' stroke='%23999' stroke-width='1.5' d='M1 1l5 5 5-5'/></svg>");
+background-repeat:no-repeat;
+background-position:right 14px center;
+padding-right:36px;
+cursor:pointer;
+}
+
+.nfpjoin-banner {
+padding:12px 32px 0;
+}
+
+.nfp-signin-note {
+text-align:center;
+font-size:14px;
+color:#999;
+line-height:1.5;
+}
+
+.nfp-signin-note a {
+color:var(--org);
+font-weight:600;
+text-decoration:none;
+}
+
+.don-fields {
+display:grid;
+grid-template-columns:140px 1fr;
+gap:12px;
+}
+
+.don-field-file {
+grid-column:1 / -1;
+}
+
+.don-file-row {
+display:flex;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+}
+
+@media (max-width:900px) {
+.nfpjoin-banner {padding:12px 20px 0}
+.don-fields {grid-template-columns:1fr}
+}
+
+@media (max-width:768px) {
+.nfpjoin-banner {padding:12px 14px 0}
+}
